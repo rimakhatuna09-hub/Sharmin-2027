@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2027 - প্রাণময়ী শারমিন</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri for Bangla & Playfair Display for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for gentle sound effects (optional, no external audio URLs) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        bangla: ['"Hind Siliguri"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        night: '#0a0e1a',
+                        deepblue: '#11182c',
+                        rosegold: '#f43f5e',
+                        softpink: '#fda4af',
+                        gold: '#fbbf24',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'twinkle': 'twinkle 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        twinkle: {
+                            '0%': { opacity: 0.4, transform: 'scale(0.9)' },
+                            '100%': { opacity: 1, transform: 'scale(1.15)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top center, #1e1b4b 0%, #0f172a 45%, #050814 100%);
+            color: #f8fafc;
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(17, 24, 44, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(244, 63, 94, 0.05);
+        }
+
+        /* Gold & Pink Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #fde68a 0%, #fbbf24 40%, #f43f5e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Step Transition */
+        .step-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px) scale(0.98);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .step-section.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* 3D Flip Card for Memories */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Heart Fill Animation */
+        .heart-fill-rect {
+            transition: y 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Envelope Animation */
+        .envelope-wrapper {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.7s ease;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Background floating stars */
+        .bg-star {
+            position: fixed;
+            border-radius: 50%;
+            background: white;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Shake animation for wrong PIN */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Fireworks Canvas */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center relative selection:bg-pink-500 selection:text-white">
+
+    <!-- Background Canvas for Ambient Stars -->
+    <div id="ambient-stars" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-md md:max-w-lg px-4 py-6 flex flex-col items-center min-h-screen justify-between">
+        
+        <!-- Header & Progress Bar -->
+        <header class="w-full mb-4 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between text-xs text-pink-200/80 mb-2 px-1">
+                <span class="font-medium tracking-wide"><i class="fa-solid fa-sparkles text-amber-400 mr-1"></i> New Year 2027</span>
+                <span id="step-counter" class="font-semibold text-amber-300">ধাপ ১ / ৯</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800/80 rounded-full overflow-hidden border border-white/10 shadow-inner">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-pink-500 via-rose-400 to-amber-400 transition-all duration-700 ease-out rounded-full" style="width: 11.11%;"></div>
+            </div>
+        </header>
+
+        <!-- Dynamic Steps Wrapper -->
+        <div class="w-full flex-grow flex items-center justify-center">
+
+            <!-- STEP 1: SECRET PIN UNLOCK -->
+            <section id="step-1" class="step-section active w-full flex-col items-center glass-card rounded-3xl p-6 sm:p-8 text-center">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-pink-500/20 to-amber-500/20 border border-amber-400/40 flex items-center justify-center mb-4 animate-float">
+                    <i id="lock-icon" class="fa-solid fa-lock text-2xl text-amber-300 transition-all duration-500"></i>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-gradient mb-1">প্রিয় প্রাণময়ী শারমিন</h1>
+                <p class="text-sm text-slate-300 mb-4">নতুন বছরের ছোট্ট এই সারপ্রাইজটি খুলতে গোপন পিন কোডটি দাও</p>
+                
+                <div class="inline-block bg-pink-500/10 border border-pink-400/30 rounded-full px-4 py-1 text-xs text-pink-200 mb-6">
+                    <i class="fa-regular fa-lightbulb text-amber-300 mr-1"></i> হিন্ট: আমাদের স্পেশাল ডেট বা 2027
+                </div>
+
+                <!-- PIN Display Dots -->
+                <div id="pin-display" class="flex justify-center gap-4 mb-6">
+                    <div class="pin-dot w-4 h-4 rounded-full border-2 border-amber-400/50 transition-all duration-200"></div>
+                    <div class="pin-dot w-4 h-4 rounded-full border-2 border-amber-400/50 transition-all duration-200"></div>
+                    <div class="pin-dot w-4 h-4 rounded-full border-2 border-amber-400/50 transition-all duration-200"></div>
+                    <div class="pin-dot w-4 h-4 rounded-full border-2 border-amber-400/50 transition-all duration-200"></div>
+                </div>
+
+                <!-- Feedback message -->
+                <p id="pin-msg" class="h-5 text-xs font-medium text-rose-400 mb-4"></p>
+
+                <!-- Numeric Keypad -->
+                <div class="grid grid-cols-3 gap-3 w-full max-w-[260px]">
+                    <button onclick="pressPin('1')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-xl font-semibold transition">1</button>
+                    <button onclick="pressPin('2')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-xl font-semibold transition">2</button>
+                    <button onclick="pressPin('3')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-xl font-semibold transition">3</button>
+                    <button onclick="pressPin('4')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-xl font-semibold transition">4</button>
+                    <button onclick="pressPin('5')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-xl font-semibold transition">5</button>
+                    <button onclick="pressPin('6')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-xl font-semibold transition">6</button>
+                    <button onclick="pressPin('7')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-xl font-semibold transition">7</button>
+                    <button onclick="pressPin('8')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-xl font-semibold transition">8</button>
+                    <button onclick="pressPin('9')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-xl font-semibold transition">9</button>
+                    <button onclick="clearPin()" class="h-14 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 active:scale-95 border border-rose-500/20 text-sm font-medium text-rose-300 transition">মুছুন</button>
+                    <button onclick="pressPin('0')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-xl font-semibold transition">0</button>
+                    <button onclick="deletePin()" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-lg text-amber-300 transition"><i class="fa-solid fa-delete-left"></i></button>
+                </div>
+            </section>
+
+            <!-- STEP 2: CATCH THE STARS -->
+            <section id="step-2" class="step-section w-full flex-col items-center glass-card rounded-3xl p-5 sm:p-6 text-center">
+                <h2 class="text-2xl font-bold text-gradient mb-1">আকাশের তারা স্পর্শ করো ✨</h2>
+                <p class="text-sm text-slate-300 mb-3">নিচের ১০টি তারায় টাচ করে দেখো প্রতিটিতে কী লুকিয়ে আছে</p>
+                
+                <div class="text-xs font-semibold text-amber-300 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/30 mb-3">
+                    সংগ্রহ করা হয়েছে: <span id="star-count">0</span> / 10
+                </div>
+
+                <!-- Stars Play Area -->
+                <div id="stars-container" class="relative w-full h-72 sm:h-80 rounded-2xl bg-gradient-to-b from-[#090d1f] to-[#171230] border border-white/10 overflow-hidden shadow-inner mb-4">
+                    <!-- Stars injected by JS -->
+                </div>
+
+                <!-- Discovered Message Toast -->
+                <div id="star-message-box" class="min-h-[48px] w-full flex items-center justify-center bg-pink-500/10 border border-pink-400/20 rounded-xl px-3 py-2 text-sm text-pink-200 transition-all mb-4">
+                    যেকোনো একটি তারায় ট্যাপ করো...
+                </div>
+
+                <button id="btn-step-2" onclick="goToStep(3)" disabled class="w-full py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-pink-600 to-amber-500 opacity-40 cursor-not-allowed transition-all duration-300 shadow-lg flex items-center justify-center gap-2">
+                    <span>পরের ধাপে চলো</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </section>
+
+            <!-- STEP 3: UNLOCK MEMORIES (PHOTO GALLERY) -->
+            <section id="step-3" class="step-section w-full flex-col items-center glass-card rounded-3xl p-5 sm:p-6 text-center">
+                <h2 class="text-2xl font-bold text-gradient mb-1">আমাদের স্মৃতির অ্যালবাম 📸</h2>
+                <p class="text-sm text-slate-300 mb-4">প্রতিটি কার্ডে ক্লিক করে আমাদের সুন্দর মুহূর্তগুলো আনলক করো</p>
+
+                <!-- Memory Grid -->
+                <div id="memories-grid" class="grid grid-cols-2 gap-3 w-full mb-5">
+                    <!-- Memory cards injected by JS -->
+                </div>
+
+                <button id="btn-step-3" onclick="goToStep(4)" disabled class="w-full py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-pink-600 to-amber-500 opacity-40 cursor-not-allowed transition-all duration-300 shadow-lg flex items-center justify-center gap-2">
+                    <span>ভালোবাসার ফ্রেমে যাও</span>
+                    <i class="fa-solid fa-heart"></i>
+                </button>
+            </section>
+
+            <!-- STEP 4: FILL THE LOVE FRAME -->
+            <section id="step-4" class="step-section w-full flex-col items-center glass-card rounded-3xl p-6 text-center">
+                <h2 class="text-2xl font-bold text-gradient mb-1">ভালোবাসার ফ্রেম পূরণ করো 💖</h2>
+                <p class="text-sm text-slate-300 mb-6">নিচের বাটনে বারবার ট্যাপ করে আমার হৃদয়টা ১০০% ভালোবাসায় ভরিয়ে দাও</p>
+
+                <!-- Big Heart SVG -->
+                <div class="relative w-48 h-48 sm:w-56 sm:h-56 mb-4 flex items-center justify-center">
+                    <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_20px_rgba(244,63,94,0.4)]">
+                        <defs>
+                            <clipPath id="heartClip">
+                                <path d="M50 88 C50 88 12 62 12 34 C12 20 22 10 35 10 C43 10 48 15 50 20 C52 15 57 10 65 10 C78 10 88 20 88 34 C88 62 50 88 50 88 Z"/>
+                            </clipPath>
+                            <linearGradient id="loveGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#e11d48;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#f43f5e;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Background Outline -->
+                        <path d="M50 88 C50 88 12 62 12 34 C12 20 22 10 35 10 C43 10 48 15 50 20 C52 15 57 10 65 10 C78 10 88 20 88 34 C88 62 50 88 50 88 Z" 
+                              fill="rgba(255,255,255,0.06)" stroke="#fbbf24" stroke-width="2"/>
+                        <!-- Liquid Fill -->
+                        <g clip-path="url(#heartClip)">
+                            <rect id="heart-fill-rect" class="heart-fill-rect" x="0" y="100" width="100" height="0" fill="url(#loveGrad)" />
+                        </g>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                        <span id="love-percent" class="text-3xl sm:text-4xl font-bold text-white drop-shadow-md">0%</span>
+                    </div>
+                </div>
+
+                <p id="love-status-msg" class="h-6 text-sm font-medium text-pink-200 mb-5">ট্যাপ করতে থাকো, প্রাণময়ী!</p>
+
+                <button id="fill-love-btn" onclick="fillLove()" class="w-full py-3.5 mb-3 rounded-2xl font-bold text-white bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 active:scale-95 transition-all shadow-[0_0_20px_rgba(244,63,94,0.4)] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-heart animate-pulse"></i>
+                    <span>ভালোবাসা পাঠাও</span>
+                </button>
+
+                <button id="btn-step-4" onclick="goToStep(5)" class="hidden w-full py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-amber-500 to-pink-600 hover:brightness-110 active:scale-95 transition-all shadow-lg flex items-center justify-center gap-2">
+                    <span>মিষ্টি কুইজে চলো</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </section>
+
+            <!-- STEP 5: CUTE QUIZ -->
+            <section id="step-5" class="step-section w-full flex-col items-center glass-card rounded-3xl p-6 text-center">
+                <div class="inline-flex items-center gap-2 text-xs font-semibold text-amber-300 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/30 mb-3">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span id="quiz-progress">প্রশ্ন ১ / ৩</span>
+                </div>
+                <h2 id="quiz-question" class="text-xl sm:text-2xl font-bold text-white mb-6 leading-relaxed">প্রশ্ন লোড হচ্ছে...</h2>
+
+                <!-- Quiz Options -->
+                <div id="quiz-options" class="w-full flex flex-col gap-3 mb-5">
+                    <!-- Options injected by JS -->
+                </div>
+
+                <!-- Cute Reply Box -->
+                <div id="quiz-reply" class="hidden w-full p-4 rounded-2xl bg-pink-500/15 border border-pink-400/30 text-sm text-pink-100 mb-5 leading-relaxed"></div>
+
+                <button id="btn-quiz-next" onclick="nextQuiz()" class="hidden w-full py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-pink-600 to-amber-500 active:scale-95 transition-all shadow-lg flex items-center justify-center gap-2">
+                    <span>পরবর্তী প্রশ্ন</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </section>
+
+            <!-- STEP 6: OUR PROMISES -->
+            <section id="step-6" class="step-section w-full flex-col items-center glass-card rounded-3xl p-6 text-center">
+                <h2 class="text-2xl font-bold text-gradient mb-1">২০২৭-এর প্রতিশ্রুতি 🤝</h2>
+                <p class="text-sm text-slate-300 mb-5">প্রতিটি প্রমিসে টিক চিহ্ন দিয়ে আমাদের ভালোবাসাকে আরও শক্ত করো</p>
+
+                <div id="promises-list" class="w-full flex flex-col gap-3 mb-6 text-left">
+                    <!-- Promises injected by JS -->
+                </div>
+
+                <button id="btn-step-6" onclick="goToStep(7)" disabled class="w-full py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-pink-600 to-amber-500 opacity-40 cursor-not-allowed transition-all duration-300 shadow-lg flex items-center justify-center gap-2">
+                    <span>ভালোবাসার চিঠি পড়ো</span>
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </button>
+            </section>
+
+            <!-- STEP 7: A LOVE NOTE (ENVELOPE) -->
+            <section id="step-7" class="step-section w-full flex-col items-center glass-card rounded-3xl p-6 text-center">
+                <h2 class="text-2xl font-bold text-gradient mb-1">তোমার জন্য একটি চিঠি 💌</h2>
+                <p id="envelope-hint" class="text-sm text-slate-300 mb-6">খামটির ওপর ক্লিক করে চিঠিটি খোলো</p>
+
+                <!-- Envelope UI -->
+                <div id="envelope-ui" onclick="openEnvelope()" class="envelope-wrapper relative w-64 h-44 mx-auto mb-4 bg-gradient-to-br from-rose-700 to-pink-900 rounded-xl shadow-2xl border border-amber-400/40 flex items-center justify-center">
+                    <div class="envelope-flap absolute top-0 left-0 w-0 h-0 border-l-[128px] border-l-transparent border-r-[128px] border-r-transparent border-t-[90px] border-t-rose-500 rounded-t-xl z-20"></div>
+                    <div class="z-30 w-12 h-12 rounded-full bg-amber-400 text-rose-900 flex items-center justify-center shadow-lg border-2 border-amber-200 animate-pulse">
+                        <i class="fa-solid fa-heart text-xl"></i>
+                    </div>
+                </div>
+
+                <!-- Letter Content (Shown after clicking envelope) -->
+                <div id="letter-content" class="hidden w-full bg-[#131a30]/90 border border-amber-400/30 rounded-2xl p-5 text-left shadow-inner mb-5">
+                    <p class="text-amber-300 font-semibold text-sm mb-2">প্রিয় প্রাণময়ী শারমিন,</p>
+                    <div id="typed-letter" class="text-sm sm:text-base text-slate-200 leading-relaxed min-h-[140px] whitespace-pre-line"></div>
+                    <p id="letter-sign" class="hidden text-right text-pink-300 font-semibold text-sm mt-4">— ইতি, তোমার নাবিল</p>
+                </div>
+
+                <button id="btn-step-7" onclick="goToStep(8)" class="hidden w-full py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-amber-500 to-pink-600 active:scale-95 transition-all shadow-lg flex items-center justify-center gap-2">
+                    <span>নতুন বছর উদযাপন করো!</span>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+            </section>
+
+            <!-- STEP 8: COUNTDOWN & FIREWORKS CELEBRATION -->
+            <section id="step-8" class="step-section w-full flex-col items-center glass-card rounded-3xl p-8 text-center relative overflow-hidden">
+                <div id="countdown-box" class="flex flex-col items-center justify-center py-6">
+                    <p class="text-sm text-pink-200 mb-3 tracking-widest uppercase">স্বাগতম ২০২৭</p>
+                    <div id="countdown-num" class="text-8xl font-bold text-gradient animate-pulse">3</div>
+                </div>
+
+                <div id="celebration-box" class="hidden flex-col items-center justify-center py-4">
+                    <div class="text-4xl mb-3">🎆✨🎉</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gradient mb-2">Happy New Year 2027</h2>
+                    <p class="text-base text-pink-200 mb-6">আলোকিত হোক আমাদের আগামী দিনগুলো, ভালোবাসায় ভরে উঠুক প্রতিটি মুহূর্ত!</p>
+                    <button onclick="goToStep(9)" class="w-full py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-pink-600 to-amber-500 active:scale-95 transition-all shadow-[0_0_25px_rgba(251,191,36,0.4)] flex items-center justify-center gap-2">
+                        <span>শেষ বার্তাটি দেখো</span>
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 9: FINAL NEW YEAR MESSAGE -->
+            <section id="step-9" class="step-section w-full flex-col items-center glass-card rounded-3xl p-7 sm:p-8 text-center">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-pink-500 to-amber-400 p-[2px] mb-5 animate-float shadow-[0_0_30px_rgba(244,63,94,0.4)]">
+                    <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center">
+                        <i class="fa-solid fa-heart text-3xl text-rose-500 animate-pulse"></i>
+                    </div>
+                </div>
+
+                <p class="text-xs tracking-[0.2em] uppercase text-amber-300 mb-2">With All My Love</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gradient mb-4">Happy New Year 2027</h2>
+                
+                <p class="text-lg sm:text-xl font-medium text-white leading-relaxed mb-2">
+                    প্রাণময়ী শারমিন!
+                </p>
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                    আমি তোমাকে অনেক ভালোবাসি। আমার প্রতিটি নতুন বছর শুরু হোক আর শেষ হোক শুধু তোমার হাত ধরে।
+                </p>
+
+                <div class="w-full py-3 px-4 rounded-2xl bg-white/5 border border-amber-400/20 text-amber-300 font-semibold text-base mb-7">
+                    — ইতি, তোমার নাবিল
+                </div>
+
+                <button onclick="restartApp()" class="w-full py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-slate-700 to-slate-800 hover:from-pink-600 hover:to-amber-500 border border-white/15 active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>আবার প্রথম থেকে দেখো</span>
+                </button>
+            </section>
+
+        </div>
+
+        <!-- Subtle Footer -->
+        <footer class="w-full text-center text-[11px] text-slate-500 mt-4">
+            নাবিলের পক্ষ থেকে শারমিনের জন্য ভালোবাসাসহ তৈরি ❤️
+        </footer>
+    </main>
+
+    <!-- =================================================================
+         CONFIGURATION & JAVASCRIPT LOGIC
+         এখান থেকে খুব সহজেই পিন কোড, ছবি এবং লেখাগুলো পরিবর্তন করা যাবে।
+    ================================================================== -->
+    <script>
+        const CONFIG = {
+            // সঠিক পিন কোড (একাধিক পিন কোড দিতে চাইলে অ্যারেতে রাখুন)
+            validPins: ["2027", "1018"],
+
+            // ধাপ ২: ১০টি তারার ভালোবাসার বার্তা
+            starMessages: [
+                "তোমার মিষ্টি হাসিটা আমার সবচেয়ে প্রিয় 😊",
+                "তোমার চোখের মায়া আমায় বারবার হারিয়ে দেয় ✨",
+                "তোমার রাগ-অভিমানও আমার খুব ভালো লাগে 🥺",
+                "তুমি পাশে থাকলেই আমার পৃথিবী সুন্দর 🌎",
+                "আমার প্রতিটা সকালের প্রথম ভাবনা তুমিই ☀️",
+                "তোমার কণ্ঠ শুনলেই সব ক্লান্তি দূর হয়ে যায় 🎶",
+                "আমি তোমাকে আমার সবটুকু দিয়ে ভালোবাসি ❤️",
+                "তুমি শুধু আমার ভালোবাসা নও, আমার শান্তি 🕊️",
+                "২০২৭-এও তোমাকে আরও বেশি ভালোবাসব 🌟",
+                "আমার পুরো জীবনটাই তোমার নামে লেখা 💖"
+            ],
+
+            // ধাপ ৩: স্মৃতির ফটো গ্যালারি (নিজের ছবির লিংক image এর জায়গায় বসিয়ে দিন)
+            memories: [
+                {
+                    title: "আমাদের প্রথম দেখা",
+                    caption: "সেই দিনটি ছিল আমার জীবনের সবচেয়ে সুন্দর দিন।",
+                    image: "https://placehold.co/400x400/31102f/fda4af?text=Our+First+Meet"
+                },
+                {
+                    title: "তোমার হাসি",
+                    caption: "তোমার এই হাসিটুকু দেখার জন্যই বেঁচে আছি।",
+                    image: "https://placehold.co/400x400/1e1b4b/fde68a?text=Your+Smile"
+                },
+                {
+                    title: "একসাথে কাটানো সময়",
+                    caption: "ঘড়ির কাঁটা থেমে যায় যখন তুমি পাশে থাকো।",
+                    image: "https://placehold.co/400x400/3b0764/f9a8d4?text=Sweet+Moments"
+                },
+                {
+                    title: "আমাদের ভবিষ্যৎ",
+                    caption: "২০২৭ এবং বাকি জীবনটা এভাবেই একসাথে কাটাবো।",
+                    image: "https://placehold.co/400x400/172554/fcd34d?text=Forever+2027"
+                }
+            ],
+
+            // ধাপ ৫: মিষ্টি কুইজ
+            quizzes: [
+                {
+                    q: "আমাদের দুজনের মধ্যে কে বেশি রাগ করে? 😜",
+                    options: ["আমি (শারমিন)", "তুমি (নাবিল)", "দুজনই সমান"],
+                    reply: "হাহা! যেই রাগ করুক না কেন, রাগ ভাঙাতে তো শেষমেশ আমাকেই ভালোবাসা নিয়ে হাজির হতে হয়! 🥰"
+                },
+                {
+                    q: "সবচেয়ে বেশি কে ভালোবাসে? ❤️",
+                    options: ["নাবিল শারমিনকে", "শারমিন নাবিলকে", "দুজনই পাগলের মতো"],
+                    reply: "উত্তরটা একদম ঠিক—তবে আমার ভালোবাসাটা কিন্তু এক চুল হলেও বেশি! 😘"
+                },
+                {
+                    q: "২০২৭ সালে আমাদের প্রথম ঘুরতে যাওয়ার জায়গা কোনটি? 🌍",
+                    options: ["সমুদ্রের পাড়ে", "পাহাড়ের মেঘে", "শুধু দুজনের প্রিয় ক্যাফেতে"],
+                    reply: "জায়গা যাই হোক, তুমি পাশে থাকলেই সেটা আমার কাছে পৃথিবীর সেরা জায়গা! ✨"
+                }
+            ],
+
+            // ধাপ ৬: আমাদের প্রতিশ্রুতি
+            promises: [
+                "সবসময় তোমার পাশে থাকব, ভালো বা খারাপ যেকোনো সময়ে।",
+                "কখনো তোমাকে একা ছেড়ে যাব না।",
+                "রাগ করলেও অভিমান না করে তোমাকেই বুঝিয়ে বলব।",
+                "তোমার প্রতিটি স্বপ্ন পূরণে তোমার ছায়া হয়ে থাকব।",
+                "প্রতিদিন তোমাকে আগের দিনের চেয়েও বেশি ভালোবাসব।"
+            ],
+
+            // ধাপ ৭: নাবিলের ভালোবাসার চিঠি
+            loveLetter: `নতুন বছর ২০২৭ শুরু হলো, আর আমার একমাত্র চাওয়া হলো—এই বছরের প্রতিটি দিন যেন তোমার হাসিমুখ দেখেই শুরু হয়।\n\nগত বছরগুলোতে তুমি আমার জীবনে যে ভালোবাসা, মায়া আর শান্তি নিয়ে এসেছো, তা ভাষায় প্রকাশ করার মতো নয়। তোমার ছোট ছোট আবদার, রাগ, আর হঠাৎ করে বলে ওঠা কথাগুলো আমার জীবনের সবচেয়ে দামি সম্পদ।\n\nহয়তো মাঝে মাঝে ভুল করেছি, কষ্ট দিয়েছি—তার জন্য নতুন বছরের শুরুতে আবারও সরি। কথা দিচ্ছি, ২০২৭-এ আমি তোমাকে আরও বেশি আগলে রাখব। শুভ নববর্ষ, আমার প্রাণময়ী!`
+        };
+
+        /* ==========================================
+           STATE VARIABLES & HELPERS
+        ========================================== */
+        let currentStep = 1;
+        let pinInput = "";
+        let starsFound = 0;
+        let memoriesFlipped = new Set();
+        let lovePercent = 0;
+        let currentQuizIdx = 0;
+        let promisesChecked = new Set();
+        let envelopeOpened = false;
+        let fireworksActive = false;
+
+        // Play soft chime using Tone.js (fallback-safe)
+        function playChime(freq = 523.25) {
+            try {
+                if (typeof Tone !== 'undefined' && Tone.context.state === 'running') {
+                    const synth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.2, sustain: 0, release: 0.4 }
+                    }).toDestination();
+                    synth.volume.value = -12;
+                    synth.triggerAttackRelease(freq, '8n');
+                }
+            } catch (e) {}
+        }
+
+        // Initialize Ambient Stars
+        function createAmbientStars() {
+            const container = document.getElementById('ambient-stars');
+            for (let i = 0; i < 45; i++) {
+                const star = document.createElement('div');
+                star.className = 'bg-star animate-twinkle';
+                const size = Math.random() * 2.5 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                container.appendChild(star);
+            }
+        }
+
+        // Navigation Function
+        function goToStep(stepNum) {
+            const prevEl = document.getElementById(`step-${currentStep}`);
+            const nextEl = document.getElementById(`step-${stepNum}`);
+            
+            prevEl.classList.remove('active');
+            setTimeout(() => {
+                prevEl.style.display = 'none';
+                nextEl.style.display = 'flex';
+                // Force reflow
+                void nextEl.offsetWidth;
+                nextEl.classList.add('active');
+                currentStep = stepNum;
+                updateProgress();
+
+                if (stepNum === 2) initStarsStep();
+                if (stepNum === 3) initMemoriesStep();
+                if (stepNum === 5) initQuizStep();
+                if (stepNum === 6) initPromisesStep();
+                if (stepNum === 8) startCountdown();
+            }, 300);
+        }
+
+        function updateProgress() {
+            const bnNumbers = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            document.getElementById('step-counter').innerText = `ধাপ ${bnNumbers[currentStep]} / ৯`;
+            document.getElementById('progress-bar').style.width = `${(currentStep / 9) * 100}%`;
+        }
+
+        /* ==========================================
+           STEP 1: PIN LOCK
+        ========================================== */
+        function pressPin(digit) {
+            try { Tone.start(); } catch(e) {}
+            if (pinInput.length < 4) {
+                pinInput += digit;
+                playChime(440 + pinInput.length * 60);
+                updatePinDots();
+                if (pinInput.length === 4) {
+                    setTimeout(checkPin, 200);
+                }
+            }
+        }
+
+        function deletePin() {
+            pinInput = pinInput.slice(0, -1);
+            updatePinDots();
+            document.getElementById('pin-msg').innerText = '';
+        }
+
+        function clearPin() {
+            pinInput = "";
+            updatePinDots();
+            document.getElementById('pin-msg').innerText = '';
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('.pin-dot');
+            dots.forEach((dot, idx) => {
+                if (idx < pinInput.length) {
+                    dot.classList.add('bg-amber-400', 'scale-110', 'shadow-[0_0_10px_#fbbf24]');
+                } else {
+                    dot.classList.remove('bg-amber-400', 'scale-110', 'shadow-[0_0_10px_#fbbf24]');
+                }
+            });
+        }
+
+        function checkPin() {
+            const msg = document.getElementById('pin-msg');
+            const display = document.getElementById('pin-display');
+            const lockIcon = document.getElementById('lock-icon');
+
+            if (CONFIG.validPins.includes(pinInput)) {
+                playChime(659.25);
+                lockIcon.classList.remove('fa-lock', 'text-amber-300');
+                lockIcon.classList.add('fa-lock-open', 'text-emerald-400', 'scale-125');
+                msg.className = "h-5 text-xs font-medium text-emerald-400 mb-4";
+                msg.innerText = "আনলক হয়েছে! স্বাগতম, প্রাণময়ী ✨";
+                setTimeout(() => goToStep(2), 900);
+            } else {
+                playChime(220);
+                msg.className = "h-5 text-xs font-medium text-rose-400 mb-4";
+                msg.innerText = "ভুল পিন! হিন্ট দেখে আবার চেষ্টা করো (যেমন: 2027)";
+                display.classList.add('animate-shake');
+                setTimeout(() => {
+                    display.classList.remove('animate-shake');
+                    pinInput = "";
+                    updatePinDots();
+                }, 450);
+            }
+        }
+
+        /* ==========================================
+           STEP 2: CATCH THE STARS
+        ========================================== */
+        function initStarsStep() {
+            const container = document.getElementById('stars-container');
+            if (container.children.length > 0) return; // already initialized
+
+            const positions = [
+                {l: 12, t: 15}, {l: 48, t: 12}, {l: 80, t: 20},
+                {l: 25, t: 38}, {l: 65, t: 36}, {l: 10, t: 62},
+                {l: 42, t: 58}, {l: 78, t: 60}, {l: 28, t: 80}, {l: 65, t: 82}
+            ];
+
+            CONFIG.starMessages.forEach((msg, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'absolute w-11 h-11 flex items-center justify-center rounded-full transition-all duration-300 animate-twinkle focus:outline-none';
+                btn.style.left = `${positions[idx].l}%`;
+                btn.style.top = `${positions[idx].t}%`;
+                btn.style.transform = 'translate(-50%, -50%)';
+                btn.style.animationDelay = `${idx * 0.2}s`;
+                btn.innerHTML = `<i class="fa-solid fa-star text-2xl text-amber-300 drop-shadow-[0_0_12px_rgba(251,191,36,0.9)]"></i>`;
+                
+                btn.onclick = () => {
+                    if (btn.dataset.found) return;
+                    btn.dataset.found = "true";
+                    btn.classList.remove('animate-twinkle');
+                    btn.innerHTML = `<i class="fa-solid fa-heart text-xl text-pink-400 drop-shadow-[0_0_10px_rgba(244,114,182,0.9)]"></i>`;
+                    playChime(523.25 + idx * 35);
+                    
+                    starsFound++;
+                    document.getElementById('star-count').innerText = starsFound;
+                    const msgBox = document.getElementById('star-message-box');
+                    msgBox.innerText = `✨ ${msg}`;
+                    msgBox.classList.add('border-amber-400/50', 'text-amber-200');
+
+                    if (starsFound === 10) {
+                        const nextBtn = document.getElementById('btn-step-2');
+                        nextBtn.disabled = false;
+                        nextBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+                        nextBtn.classList.add('animate-pulse-slow');
+                    }
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        /* ==========================================
+           STEP 3: UNLOCK MEMORIES
+        ========================================== */
+        function initMemoriesStep() {
+            const grid = document.getElementById('memories-grid');
+            if (grid.children.length > 0) return;
+
+            CONFIG.memories.forEach((mem, idx) => {
+                const card = document.createElement('div');
+                card.className = 'flip-card h-44 sm:h-48 w-full';
+                card.innerHTML = `
+                    <div class="flip-card-inner">
+                        <!-- Front (Locked) -->
+                        <div class="flip-card-front bg-gradient-to-br from-slate-800 to-indigo-950 border border-amber-400/30 flex flex-col items-center justify-center p-3 shadow-lg">
+                            <i class="fa-solid fa-camera-retro text-3xl text-amber-300/80 mb-2"></i>
+                            <span class="text-xs font-medium text-pink-200">স্মৃতি #${idx + 1}</span>
+                            <span class="text-[10px] text-slate-400 mt-1">ট্যাপ করে খোলো</span>
+                        </div>
+                        <!-- Back (Photo & Caption) -->
+                        <div class="flip-card-back bg-slate-900 border border-pink-400/50 overflow-hidden flex flex-col shadow-xl">
+                            <img src="${mem.image}" alt="${mem.title}" class="w-full h-28 object-cover" onerror="this.src='https://placehold.co/400x300/1e1b4b/fda4af?text=Memory'">
+                            <div class="p-2 flex-grow flex flex-col justify-center bg-slate-950/90">
+                                <p class="text-[11px] font-bold text-amber-300 truncate">${mem.title}</p>
+                                <p class="text-[10px] text-slate-300 leading-tight mt-0.5 line-clamp-2">${mem.caption}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                card.onclick = () => {
+                    card.classList.add('flipped');
+                    playChime(587.33);
+                    memoriesFlipped.add(idx);
+                    if (memoriesFlipped.size === CONFIG.memories.length) {
+                        const nextBtn = document.getElementById('btn-step-3');
+                        nextBtn.disabled = false;
+                        nextBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+                    }
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        /* ==========================================
+           STEP 4: FILL THE LOVE FRAME
+        ========================================== */
+        function fillLove() {
+            if (lovePercent >= 100) return;
+            lovePercent = Math.min(100, lovePercent + 10);
+            playChime(392 + lovePercent * 3);
+
+            const rect = document.getElementById('heart-fill-rect');
+            const newY = 100 - lovePercent;
+            rect.setAttribute('y', newY);
+            rect.setAttribute('height', lovePercent);
+
+            document.getElementById('love-percent').innerText = `${lovePercent}%`;
+
+            const statusMsg = document.getElementById('love-status-msg');
+            if (lovePercent < 40) statusMsg.innerText = "আরও একটু ভালোবাসা দাও...";
+            else if (lovePercent < 80) statusMsg.innerText = "বাহ! হৃদয়টা ভরে উঠছে 💖";
+            else if (lovePercent < 100) statusMsg.innerText = "প্রায় হয়ে গেছে, আরেকটু!";
+            else {
+                statusMsg.innerText = "১০০% পূর্ণ! তোমার ভালোবাসায় আমার হৃদয় ভরপুর! 🥰";
+                statusMsg.classList.add('text-amber-300');
+                document.getElementById('fill-love-btn').classList.add('hidden');
+                document.getElementById('btn-step-4').classList.remove('hidden');
+            }
+        }
+
+        /* ==========================================
+           STEP 5: CUTE QUIZ
+        ========================================== */
+        function initQuizStep() {
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const qObj = CONFIG.quizzes[currentQuizIdx];
+            const bnNums = ['১', '২', '৩'];
+            document.getElementById('quiz-progress').innerText = `প্রশ্ন ${bnNums[currentQuizIdx]} / ৩`;
+            document.getElementById('quiz-question').innerText = qObj.q;
+
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = '';
+            document.getElementById('quiz-reply').classList.add('hidden');
+            document.getElementById('btn-quiz-next').classList.add('hidden');
+
+            qObj.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full py-3.5 px-4 rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/15 text-sm sm:text-base font-medium text-white transition-all active:scale-95';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    playChime(659.25);
+                    Array.from(optionsBox.children).forEach(b => {
+                        b.disabled = true;
+                        b.classList.add('opacity-60');
+                    });
+                    btn.classList.remove('opacity-60', 'bg-white/5');
+                    btn.classList.add('bg-gradient-to-r', 'from-pink-600/60', 'to-amber-500/60', 'border-amber-300');
+                    
+                    const replyBox = document.getElementById('quiz-reply');
+                    replyBox.innerText = qObj.reply;
+                    replyBox.classList.remove('hidden');
+
+                    const nextBtn = document.getElementById('btn-quiz-next');
+                    nextBtn.classList.remove('hidden');
+                    if (currentQuizIdx === CONFIG.quizzes.length - 1) {
+                        nextBtn.innerHTML = `<span>প্রতিশ্রুতি পর্বে চলো</span> <i class="fa-solid fa-arrow-right"></i>`;
+                    }
+                };
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function nextQuiz() {
+            if (currentQuizIdx < CONFIG.quizzes.length - 1) {
+                currentQuizIdx++;
+                renderQuiz();
+            } else {
+                goToStep(6);
+            }
+        }
+
+        /* ==========================================
+           STEP 6: OUR PROMISES
+        ========================================== */
+        function initPromisesStep() {
+            const list = document.getElementById('promises-list');
+            if (list.children.length > 0) return;
+
+            CONFIG.promises.forEach((promise, idx) => {
+                const item = document.createElement('label');
+                item.className = 'flex items-start gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition-all';
+                item.innerHTML = `
+                    <input type="checkbox" class="mt-1 w-5 h-5 accent-pink-500 rounded cursor-pointer flex-shrink-0">
+                    <div class="flex flex-col">
+                        <span class="text-sm text-slate-100 leading-snug">${promise}</span>
+                        <span class="text-[11px] text-amber-300/80 mt-0.5">আমি প্রমিস করলাম</span>
+                    </div>
+                `;
+                const cb = item.querySelector('input');
+                cb.onchange = () => {
+                    if (cb.checked) {
+                        playChime(587.33);
+                        promisesChecked.add(idx);
+                        item.classList.add('border-pink-400/50', 'bg-pink-500/10');
+                    } else {
+                        promisesChecked.delete(idx);
+                        item.classList.remove('border-pink-400/50', 'bg-pink-500/10');
+                    }
+
+                    const nextBtn = document.getElementById('btn-step-6');
+                    if (promisesChecked.size === CONFIG.promises.length) {
+                        nextBtn.disabled = false;
+                        nextBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+                    } else {
+                        nextBtn.disabled = true;
+                        nextBtn.classList.add('opacity-40', 'cursor-not-allowed');
+                    }
+                };
+                list.appendChild(item);
+            });
+        }
+
+        /* ==========================================
+           STEP 7: LOVE LETTER (ENVELOPE + TYPING)
+        ========================================== */
+        function openEnvelope() {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+            playChime(523.25);
+
+            const env = document.getElementById('envelope-ui');
+            env.classList.add('envelope-open');
+            document.getElementById('envelope-hint').innerText = "তোমার জন্য নাবিলের লেখা চিঠি...";
+
+            setTimeout(() => {
+                env.classList.add('hidden');
+                document.getElementById('letter-content').classList.remove('hidden');
+                typeLetter(CONFIG.loveLetter, 0);
+            }, 700);
+        }
+
+        function typeLetter(text, idx) {
+            const target = document.getElementById('typed-letter');
+            if (idx < text.length) {
+                target.innerText += text.charAt(idx);
+                setTimeout(() => typeLetter(text, idx + 1), 28);
+            } else {
+                document.getElementById('letter-sign').classList.remove('hidden');
+                document.getElementById('btn-step-7').classList.remove('hidden');
+            }
+        }
+
+        /* ==========================================
+           STEP 8: COUNTDOWN & FIREWORKS
+        ========================================== */
+        function startCountdown() {
+            let count = 3;
+            const numEl = document.getElementById('countdown-num');
+            numEl.innerText = count;
+            playChime(440);
+
+            const timer = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    numEl.innerText = count;
+                    playChime(440 + (3 - count) * 110);
+                } else {
+                    clearInterval(timer);
+                    document.getElementById('countdown-box').classList.add('hidden');
+                    const celBox = document.getElementById('celebration-box');
+                    celBox.classList.remove('hidden');
+                    celBox.classList.add('flex');
+                    playChime(880);
+                    startFireworks();
+                }
+            }, 1000);
+        }
+
+        /* ==========================================
+           CANVAS FIREWORKS ENGINE
+        ========================================== */
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createFirework(x, y) {
+            const colors = ['#f43f5e', '#fbbf24', '#fda4af', '#38bdf8', '#fde68a', '#c084fc'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 45; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4.5 + 1.5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color,
+                    size: Math.random() * 2.5 + 1.2
+                });
+            }
+        }
+
+        function startFireworks() {
+            if (fireworksActive) return;
+            fireworksActive = true;
+            setInterval(() => {
+                if (currentStep === 8 || currentStep === 9) {
+                    createFirework(
+                        Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+                        Math.random() * canvas.h
+
+---
+*Content truncated for display.*
